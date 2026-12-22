@@ -17,6 +17,10 @@ ways:
   relative path or a lasting `npm link` (a temporary link while debugging is fine).
 - **One core, thin wrappers.** Verification logic lives once, in the shared TypeScript package. The app, the WordPress
   plugin and the hosted service only adapt it to their surroundings.
+- **Open source.** Everything here is MIT (`LICENSE`), except the WordPress plugin wrapper, which carries its own
+  `GPL-2.0-or-later` licence file and plugin header, as the WordPress.org directory requires. MIT code may be bundled
+  into the GPL plugin; never the other way round. Every dependency must be MIT-compatible (MIT, ISC, BSD, Apache-2.0
+  in the npm core and app; GPL-compatible in the plugin).
 - **No logic in PHP.** The WordPress plugin's PHP only does plumbing: routes that serve the artist's identity, records
   and status list with the right headers, uploads from the registry app, settings, and a shortcode or block that embeds
   the web component. Verification, in the public page and in the admin screen alike, runs the npm package in the
